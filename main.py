@@ -6,6 +6,7 @@ from PyQt6 import uic
 from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
 
 from form import Form
+from utils.delete import Delete
 from utils.tasks import Task
 
 
@@ -20,13 +21,34 @@ class MainWindow(QMainWindow):
 
         # Must be tasks or shop
         self.current_state = "tasks"
+        self.delete = False
         
         self.form = Form()
 
         self.load_user()
+        self.load_task_db()
+        self.load_shop_db()
         self.load_tasks()
         self.load_connections()
+    
+    def load_task_db(self):
+        db_path = os.path.join(".", "db", "tasks.db")
+        conn = sqlite3.connect(db_path)
+        cur = conn.cursor()
+        cur.execute("""
+                    CREATE TABLE IF NOT EXISTS tasks
+                    (id INTEGER PRIMARY KEY, description TEXT, points REAL)
+                    """)
         
+    def load_shop_db(self):
+            db_path = os.path.join(".", "db", "shop.db")
+            conn = sqlite3.connect(db_path)
+            cur = conn.cursor()
+            cur.execute("""
+                        CREATE TABLE IF NOT EXISTS shop
+                        (id INTEGER PRIMARY KEY, description TEXT, points REAL)
+                        """)
+    
     def load_user(self):
         db_path = os.path.join("db", "user.db")
         conn = sqlite3.connect(db_path)
@@ -55,7 +77,6 @@ class MainWindow(QMainWindow):
         conn.close()
 
     def load_tasks(self):
-        print("cargando")
         my_widget = QWidget()
         v_layout = QVBoxLayout(my_widget)
         
@@ -68,10 +89,18 @@ class MainWindow(QMainWindow):
         conn.close()
         
         for x in items:
-            n = self.choose_task(self.current_state)
-            n.description.setText(x[0])
-            n.points.setText(str(x[1]))
-            n.update_points_signal.connect(self.change_points)
+            # If delete is active, load the delete ui
+            if self.delete:
+                n = self.choose_task("delete")
+                n.update_items_signal.connect(self.load_tasks)
+            else:
+                n = self.choose_task(self.current_state)
+                n.update_points_signal.connect(self.change_points)
+
+            n.description.setText(x[1])
+            n.points.setText(str(x[2]))
+            n.id = x[0]
+
             v_layout.addWidget(n)
 
         v_layout.addStretch()
@@ -84,11 +113,23 @@ class MainWindow(QMainWindow):
     def choose_task(self, selection):
         if selection == "tasks":
             return Task()
-        else:
+        if selection == "shop":
             return
+        if selection == "delete":
+            return Delete(self.current_state)
+        
+    def delete_items(self):
+        if not self.delete:
+            self.delete = True
+            self.delete_button.setText("Cancel")
+        else:
+            self.delete = False
+            self.delete_button.setText("Delete")
+        self.load_tasks()
         
     def load_connections(self):
         self.add_button.clicked.connect(self.open_form)
+        self.delete_button.clicked.connect(self.delete_items)
         self.form.save_signal.connect(self.load_tasks)
         
     def open_form(self):

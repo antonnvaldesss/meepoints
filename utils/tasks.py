@@ -15,6 +15,8 @@ class Task(QWidget):
         
         task_path = os.path.join(".", "assets", "task.ui")
         
+        self.id = 0
+        
         uic.loadUi(task_path, self)
         
         self.load_connections()
