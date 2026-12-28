@@ -5,6 +5,8 @@ from PyQt6 import uic
 from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import QWidget
 
+from .shop_popup import ShopPopUp
+
 
 class ShopItem(QWidget):
     
@@ -14,6 +16,8 @@ class ShopItem(QWidget):
         super().__init__()
         
         shop_path = os.path.join(".", "assets", "shop_item.ui")
+        
+        self.popup = ShopPopUp()
         
         self.id = 0
         
@@ -25,4 +29,24 @@ class ShopItem(QWidget):
         self.buy_button.clicked.connect(self.buy)
         
     def buy(self):
-        pass
+        user_db = os.path.join(".", "db", "user.db")
+        conn = sqlite3.connect(user_db)
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM user")
+        user = cur.fetchall()
+
+        points = user[0][1] - float(self.points.text())
+        
+        if points < 0:
+            self.popup.show()
+        else:
+            cur.execute(f"""
+                        UPDATE user
+                        SET points = {points}
+                        """)
+            conn.commit()
+            self.update_points_signal.emit(points)
+
+        conn.close()
+    
+        
