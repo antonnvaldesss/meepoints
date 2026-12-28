@@ -1,8 +1,6 @@
 import os
-import sqlite3
 
 from PyQt6 import uic
-from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import QMainWindow
 
 
@@ -11,7 +9,7 @@ class ShopPopUp(QMainWindow):
     def __init__(self):
         super().__init__()
         
-        popup_path = os.path.join(".", "assets", "shop_popup.ui")
+        popup_path = os.path.join(".", ".", "assets", "shop", "shop_popup.ui")
         
         uic.loadUi(popup_path, self)
         self.setWindowTitle("Not enough points")

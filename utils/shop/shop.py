@@ -15,7 +15,7 @@ class ShopItem(QWidget):
     def __init__(self):
         super().__init__()
         
-        shop_path = os.path.join(".", "assets", "shop_item.ui")
+        shop_path = os.path.join(".", ".", "assets", "shop", "shop_item.ui")
         
         self.popup = ShopPopUp()
         

@@ -7,7 +7,7 @@ from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
 
 from form import Form
 from utils.delete import Delete
-from utils.shop import ShopItem
+from utils.shop.shop import ShopItem
 from utils.tasks import Task
 
 
@@ -15,7 +15,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         
-        main_path = os.path.join("assets", "main.ui")
+        main_path = os.path.join("assets", "main", "main.ui")
         
         uic.loadUi(main_path, self)
         self.setWindowTitle("MeePoints")

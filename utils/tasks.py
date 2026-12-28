@@ -13,7 +13,7 @@ class Task(QWidget):
     def __init__(self):
         super().__init__()
         
-        task_path = os.path.join(".", "assets", "task.ui")
+        task_path = os.path.join(".", "assets", "tasks", "task.ui")
         
         self.id = 0
         

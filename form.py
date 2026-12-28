@@ -13,7 +13,7 @@ class Form(QMainWindow):
     def __init__(self, state):
         super().__init__()
         
-        form_path = os.path.join("assets", "form.ui")
+        form_path = os.path.join("assets", "main", "form.ui")
         
         uic.loadUi(form_path, self)
         self.setWindowTitle("Enter data")
