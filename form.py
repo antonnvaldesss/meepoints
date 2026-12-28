@@ -8,7 +8,7 @@ from PyQt6.QtWidgets import QMainWindow
 
 class Form(QMainWindow):
     
-    save_signal = pyqtSignal(str, float)
+    save_signal = pyqtSignal()
     
     def __init__(self):
         super().__init__()
@@ -28,9 +28,11 @@ class Form(QMainWindow):
         description = self.check_description(self.description_edit.toPlainText())
         number = self.check_number(self.points_edit.toPlainText())
         
-        if description and number:
+        if description and number or description and (number / 1.0 == 0.0):
             print("valid description and number")
             self.save_task_to_db(description, number)
+            print("emitir señal")
+            self.save_signal.emit()
             self.close_form()
         
     def save_task_to_db(self, desc, points):
