@@ -10,13 +10,15 @@ class Form(QMainWindow):
     
     save_signal = pyqtSignal()
     
-    def __init__(self):
+    def __init__(self, state):
         super().__init__()
         
         form_path = os.path.join("assets", "form.ui")
         
         uic.loadUi(form_path, self)
         self.setWindowTitle("Enter data")
+        
+        self.state = state
         
         self.load_connections()
         
@@ -34,12 +36,12 @@ class Form(QMainWindow):
             self.close_form()
         
     def save_task_to_db(self, desc, points):
-        db_path = os.path.join("db", "tasks.db")
+        db_path = os.path.join("db", f"{self.state}.db")
         conn = sqlite3.connect(db_path)
         cur = conn.cursor()
 
-        cur.execute("""
-                    INSERT INTO tasks
+        cur.execute(f"""
+                    INSERT INTO {self.state}
                     VALUES (NULL, ?, ?)
                     """, (desc, points))
 

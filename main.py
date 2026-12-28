@@ -7,6 +7,7 @@ from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
 
 from form import Form
 from utils.delete import Delete
+from utils.shop import ShopItem
 from utils.tasks import Task
 
 
@@ -23,12 +24,12 @@ class MainWindow(QMainWindow):
         self.current_state = "tasks"
         self.delete = False
         
-        self.form = Form()
+        self.form = Form(self.current_state)
 
         self.load_user()
         self.load_task_db()
         self.load_shop_db()
-        self.load_tasks()
+        self.load_items()
         self.load_connections()
     
     def load_task_db(self):
@@ -76,7 +77,7 @@ class MainWindow(QMainWindow):
 
         conn.close()
 
-    def load_tasks(self):
+    def load_items(self):
         my_widget = QWidget()
         v_layout = QVBoxLayout(my_widget)
         
@@ -92,7 +93,7 @@ class MainWindow(QMainWindow):
             # If delete is active, load the delete ui
             if self.delete:
                 n = self.choose_task("delete")
-                n.update_items_signal.connect(self.load_tasks)
+                n.update_items_signal.connect(self.load_items)
             else:
                 n = self.choose_task(self.current_state)
                 n.update_points_signal.connect(self.change_points)
@@ -106,7 +107,19 @@ class MainWindow(QMainWindow):
         v_layout.addStretch()
         self.items_area.setWidget(my_widget)
         self.items_area.setWidgetResizable(True)
+    
+    def load_tasks(self):
+        self.current_state = "tasks"
+        self.form.state = "tasks"
+        self.delete = False
+        self.load_items()
         
+    def load_shop(self):
+        self.current_state = "shop"
+        self.form.state = "shop"
+        self.delete = False
+        self.load_items()
+    
     def change_points(self, points):
         self.points_changing_text.setText(str(points))
         
@@ -114,7 +127,7 @@ class MainWindow(QMainWindow):
         if selection == "tasks":
             return Task()
         if selection == "shop":
-            return
+            return ShopItem()
         if selection == "delete":
             return Delete(self.current_state)
         
@@ -125,12 +138,14 @@ class MainWindow(QMainWindow):
         else:
             self.delete = False
             self.delete_button.setText("Delete")
-        self.load_tasks()
+        self.load_items()
         
     def load_connections(self):
         self.add_button.clicked.connect(self.open_form)
         self.delete_button.clicked.connect(self.delete_items)
-        self.form.save_signal.connect(self.load_tasks)
+        self.tasks_button.clicked.connect(self.load_tasks)
+        self.shop_button.clicked.connect(self.load_shop)
+        self.form.save_signal.connect(self.load_items)
         
     def open_form(self):
         print(self.current_state)
