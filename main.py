@@ -3,6 +3,8 @@ import sqlite3
 import sys
 
 from PyQt6 import uic
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPainter, QPixmap
 from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
 
 from form import Form
@@ -19,6 +21,9 @@ class MainWindow(QMainWindow):
         
         uic.loadUi(main_path, self)
         self.setWindowTitle("MeePoints")
+        
+        bg_path = os.path.join("assets", "meep.png")
+        self.bg = QPixmap(bg_path)
 
         # Must be tasks or shop
         self.current_state = "tasks"
@@ -31,6 +36,18 @@ class MainWindow(QMainWindow):
         self.load_shop_db()
         self.load_items()
         self.load_connections()
+        
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        
+        pixmap = self.bg.scaled(self.size(),
+                                Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                                Qt.TransformationMode.SmoothTransformation)
+        
+        x = (self.width() - pixmap.width()) // 2
+        y = (self.height() - pixmap.height()) // 2
+        
+        painter.drawPixmap(x, y, pixmap)
     
     def load_task_db(self):
         db_path = os.path.join(".", "db", "tasks.db")

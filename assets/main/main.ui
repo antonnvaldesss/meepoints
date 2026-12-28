@@ -20,7 +20,8 @@
    <bool>false</bool>
   </property>
   <property name="styleSheet">
-   <string notr="true"/>
+   <string notr="true">background-color: rgba(0, 0, 0, 0.3);
+</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <property name="styleSheet">
@@ -220,8 +221,6 @@
    </layout>
   </widget>
  </widget>
- <resources>
-  <include location="bg.qrc"/>
- </resources>
+ <resources/>
  <connections/>
 </ui>
