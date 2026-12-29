@@ -122,6 +122,7 @@ class MainWindow(QMainWindow):
             v_layout.addWidget(n)
 
         v_layout.addStretch()
+        my_widget.setStyleSheet('background-color: transparent')
         self.items_area.setWidget(my_widget)
         self.items_area.setWidgetResizable(True)
     
@@ -129,12 +130,14 @@ class MainWindow(QMainWindow):
         self.current_state = "tasks"
         self.form.state = "tasks"
         self.delete = False
+        self.delete_button.setText("Delete")
         self.load_items()
         
     def load_shop(self):
         self.current_state = "shop"
         self.form.state = "shop"
         self.delete = False
+        self.delete_button.setText("Delete")
         self.load_items()
     
     def change_points(self, points):
