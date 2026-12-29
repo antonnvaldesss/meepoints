@@ -20,17 +20,25 @@ class Form(QMainWindow):
         
         self.state = state
         
+        self.set_limits()
         self.load_connections()
-        
+    
+    def set_limits(self):
+        self.description_edit.setMaxLength(50)
+        self.points_edit.setMaxLength(50)
+
     def load_connections(self):
         self.save_button.clicked.connect(self.save_data)
         self.cancel_button.clicked.connect(self.close_form)
         
     def save_data(self):
-        description = self.check_description(self.description_edit.toPlainText())
-        number = self.check_number(self.points_edit.toPlainText())
+        description = self.check_description(self.description_edit.text())
+        number = self.check_number(self.points_edit.text())
         
-        if description and number or description and (number / 1.0 == 0.0):
+        if not number:
+            return
+
+        if description and number or (description and (number / 1.0 == 0.0)):
             self.save_task_to_db(description, number)
             self.save_signal.emit()
             self.close_form()

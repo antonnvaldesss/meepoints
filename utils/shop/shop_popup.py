@@ -12,7 +12,7 @@ class ShopPopUp(QMainWindow):
         popup_path = os.path.join(".", ".", "assets", "shop", "shop_popup.ui")
         
         uic.loadUi(popup_path, self)
-        self.setWindowTitle("Not enough points")
+        self.setWindowTitle("-")
         
         self.load_connections()
         

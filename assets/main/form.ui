@@ -7,11 +7,15 @@
     <x>0</x>
     <y>0</y>
     <width>800</width>
-    <height>600</height>
+    <height>500</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">font-family: &quot;Yu Gothic&quot;;
+background-color: #221438;</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -25,6 +29,18 @@
           <height>0</height>
          </size>
         </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>50</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <family>Yu Gothic</family>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
         <property name="text">
          <string>Description</string>
         </property>
@@ -34,12 +50,15 @@
        </widget>
       </item>
       <item>
-       <widget class="QTextEdit" name="description_edit">
-        <property name="maximumSize">
-         <size>
-          <width>16777215</width>
-          <height>150</height>
-         </size>
+       <widget class="QLineEdit" name="description_edit">
+        <property name="font">
+         <font>
+          <family>Yu Gothic</family>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgba(0, 0, 0, 0.65);</string>
         </property>
        </widget>
       </item>
@@ -74,8 +93,14 @@
         <property name="maximumSize">
          <size>
           <width>16777215</width>
-          <height>16777215</height>
+          <height>50</height>
          </size>
+        </property>
+        <property name="font">
+         <font>
+          <family>Yu Gothic</family>
+          <pointsize>12</pointsize>
+         </font>
         </property>
         <property name="text">
          <string>Points</string>
@@ -86,12 +111,15 @@
        </widget>
       </item>
       <item>
-       <widget class="QTextEdit" name="points_edit">
-        <property name="maximumSize">
-         <size>
-          <width>16777215</width>
-          <height>150</height>
-         </size>
+       <widget class="QLineEdit" name="points_edit">
+        <property name="font">
+         <font>
+          <family>Yu Gothic</family>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgba(0, 0, 0, 0.65);</string>
         </property>
        </widget>
       </item>
@@ -121,6 +149,12 @@
         <height>20</height>
        </size>
       </property>
+      <property name="font">
+       <font>
+        <family>Yu Gothic</family>
+        <pointsize>12</pointsize>
+       </font>
+      </property>
       <property name="text">
        <string/>
       </property>
@@ -129,7 +163,37 @@
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout_3">
       <item>
+       <spacer name="horizontalSpacer_3">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="sizeType">
+         <enum>QSizePolicy::Policy::Fixed</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>300</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
        <widget class="QPushButton" name="cancel_button">
+        <property name="font">
+         <font>
+          <family>Yu Gothic</family>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgba(0, 0, 0, 0.65);
+border: 1px solid white;
+border-radius: 5px;</string>
+        </property>
         <property name="text">
          <string>Cancel</string>
         </property>
@@ -137,6 +201,20 @@
       </item>
       <item>
        <widget class="QPushButton" name="save_button">
+        <property name="font">
+         <font>
+          <family>Yu Gothic</family>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgba(0, 0, 0, 0.65);
+border: 1px solid white;
+border-radius: 5px;</string>
+        </property>
         <property name="text">
          <string>Save</string>
         </property>
